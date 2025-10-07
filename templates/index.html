@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Bem-vindo ao Abraço Virtual</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Abraço Virtual</h1>
+        <p>Um espaço seguro para refletir sobre sua saúde mental.</p>
+        <p>Conecte-se, registre seu bem-estar e encontre apoio.</p>
+        <a href="{{ url_for('registro') }}" class="btn">Criar Conta</a>
+        <a href="{{ url_for('login') }}" class="btn">Fazer Login</a>
+    </div>
+</body>
+</html>

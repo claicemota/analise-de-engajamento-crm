@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Recursos de Apoio - Abraço Virtual</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Recursos de Apoio Psicológico</h2>
+            <a href="{{ url_for('dashboard') }}" class="btn-secondary">Voltar ao Painel</a>
+        </div>
+        
+        <p>Se você precisa de ajuda, não hesite em procurar. Aqui estão alguns recursos gratuitos e de confiança:</p>
+        
+        <ul>
+            <li>
+                <strong>CVV - Centro de Valorização da Vida:</strong> Oferece apoio emocional e prevenção do suicídio, atendendo voluntária e gratuitamente todas as pessoas que querem e precisam conversar, sob total sigilo por telefone, email e chat 24 horas todos os dias.
+                <p><strong>Telefone:</strong> 188 (ligação gratuita)</p>
+                <p><strong>Site:</strong> <a href="https://www.cvv.org.br/" target="_blank">www.cvv.org.br</a></p>
+            </li>
+            <li>
+                <strong>Mapa da Saúde Mental:</strong> Uma iniciativa que mapeia serviços de saúde mental, públicos e privados, em todo o Brasil.
+                <p><strong>Site:</strong> <a href="https://mapasaudemental.com.br/" target="_blank">mapasaudemental.com.br</a></p>
+            </li>
+            <li>
+                <strong>SUS - CAPS (Centros de Atenção Psicossocial):</strong> Procure o CAPS mais próximo de sua casa. Eles oferecem atendimento multidisciplinar gratuito.
+            </li>
+        </ul>
+        
+        <p class="warning"><strong>Em caso de emergência, procure um hospital ou ligue para o SAMU (192).</strong></p>
+    </div>
+</body>
+</html>

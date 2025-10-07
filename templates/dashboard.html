@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Seu Painel - Abraço Virtual</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- CABEÇALHO MODIFICADO: Botão "Ver Recursos" foi removido -->
+        <div class="header">
+            <h2>Olá, {{ username }}!</h2>
+            <div>
+                <a href="{{ url_for('logout') }}" class="btn-danger">Sair</a>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="checkin-form">
+            <h3>Como você está se sentindo hoje?</h3>
+            <form method="POST" action="{{ url_for('dashboard') }}">
+                <label>Avalie de 1 (Muito mal) a 5 (Muito bem):</label>
+                <div class="mood-selector">
+                    <input type="radio" name="mood" value="1" id="mood1" required><label for="mood1">1</label>
+                    <input type="radio" name="mood" value="2" id="mood2"><label for="mood2">2</label>
+                    <input type="radio" name="mood" value="3" id="mood3"><label for="mood3">3</label>
+                    <input type="radio" name="mood" value="4" id="mood4"><label for="mood4">4</label>
+                    <input type="radio" name="mood" value="5" id="mood5"><label for="mood5">5</label>
+                </div>
+                <label for="journal">Escreva um pouco sobre seu dia (opcional):</label>
+                <textarea name="journal" rows="4"></textarea>
+                <button type="submit" class="btn">Salvar Registro</button>
+            </form>
+        </div>
+
+        <div class="history">
+            <h3>Seus Registros Anteriores</h3>
+            {% if checkins %}
+                <ul>
+                {% for checkin in checkins %}
+                    <li>
+                        <strong>Data:</strong> {{ checkin.timestamp.strftime('%d/%m/%Y %H:%M') }}<br>
+                        <strong>Humor:</strong> {{ checkin.mood }} / 5<br>
+                        {% if checkin.journal_entry %}
+                            <strong>Diário:</strong> {{ checkin.journal_entry }}
+                        {% endif %}
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p>Você ainda não tem nenhum registro. Faça seu primeiro check-in!</p>
+            {% endif %}
+        </div>
+
+        <!-- SEÇÃO DE RECURSOS ADICIONADA DIRETAMENTE AQUI -->
+        <div class="resources-section">
+            <h3>Recursos de Apoio Psicológico</h3>
+            <p>Se você precisa de ajuda, não hesite em procurar. Aqui estão alguns recursos gratuitos e de confiança:</p>
+            
+            <ul>
+                <li>
+                    <strong>CVV - Centro de Valorização da Vida:</strong> Oferece apoio emocional e prevenção do suicídio, atendendo voluntária e gratuitamente todas as pessoas que querem e precisam conversar, sob total sigilo por telefone, email e chat 24 horas todos os dias.
+                    <p><strong>Telefone:</strong> 188 (ligação gratuita)</p>
+                    <p><strong>Site:</strong> <a href="https://www.cvv.org.br/" target="_blank">www.cvv.org.br</a></p>
+                </li>
+                <li>
+                    <strong>Mapa da Saúde Mental:</strong> Uma iniciativa que mapeia serviços de saúde mental, públicos e privados, em todo o Brasil.
+                    <p><strong>Site:</strong> <a href="https://mapasaudemental.com.br/" target="_blank">mapasaudemental.com.br</a></p>
+                </li>
+                <li>
+                    <strong>SUS - CAPS (Centros de Atenção Psicossocial):</strong> Procure o CAPS mais próximo de sua casa. Eles oferecem atendimento multidisciplinar gratuito.
+                </li>
+            </ul>
+            
+            <p class="warning"><strong>Em caso de emergência, procure um hospital ou ligue para o SAMU (192).</strong></p>
+        </div>
+        <!-- FIM DA SEÇÃO DE RECURSOS -->
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Ambiente Virtual
+venv/
+
+# Arquivos de cache do Python
+__pycache__/
+*.pyc
+
+# Banco de dados
+*.db
+*.sqlite3
+
+# Pasta de instância do Flask
+/instance
+
+# Arquivos gerados pelo sistema operacional
+.DS_Store
+Thumbs.db
